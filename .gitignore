@@ -1,0 +1,17 @@
+.refs/
+bin/
+obj/
+artifacts/
+dist/
+.vs/
+*.user
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.db
+*.db-shm
+*.db-wal
+*.log
+tests/.tmp/
