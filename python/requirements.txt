@@ -1,0 +1,3 @@
+# Runtime dependencies for the Python AI/automation side.
+# The installer pins these wheels. The core and its tests run with the standard library.
+playwright>=1.49,<2
