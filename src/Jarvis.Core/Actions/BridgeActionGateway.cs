@@ -154,7 +154,7 @@ public sealed class BridgeActionGateway : IActionGateway
     {
         if (_memory is null) return new VerificationResult(false, "Memory is not attached.");
         string ns = ScopeOf(args);
-        string key = args.TryGetValue("key", out var k) ? k?.ToString() ?? "";
+        string key = args.TryGetValue("key", out var k) ? k?.ToString() ?? "" : "";
         var stored = await _memory.GetAsync(ns, key, ct).ConfigureAwait(false);
         if (method == "memory.remember")
         {
