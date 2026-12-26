@@ -326,7 +326,7 @@ class TrelloConnector(ApiConnector):
             card_id = str(args.get("id") or "").strip()
             if not card_id:
                 raise ConnectorError("bad_request", "A card id is required.")
-            card = self._call("POST", f"{self._BASE}/cards/{urllib.parse.quote(card_id)}?{self._query({'fields': 'name,url'})}")
+            card = self._call("GET", f"{self._BASE}/cards/{urllib.parse.quote(card_id)}?{self._query({'fields': 'name,url'})}")
             return {"ok": True, "id": card.get("id"), "name": card.get("name"), "url": card.get("shortUrl") or card.get("url")}
         raise ConnectorError("unsupported", f"Trello action '{action}' is not built.")
 
